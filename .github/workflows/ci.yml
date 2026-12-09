@@ -65,6 +65,17 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
 
+    # actionlint on PATH, so `make lint` runs it over the workflow files with
+    # .github/actionlint.yaml, which declares the review workflows'
+    # self-hosted labels; the pinned-image fallback reads stdin and sees no
+    # config file. The version is the Makefile's ACTIONLINT_VERSION.
+    - name: Install actionlint
+      run: |
+        v=$(sed -n 's/^ACTIONLINT_VERSION ?= *//p' Makefile)
+        [ -n "$v" ] || { echo "::error::no ACTIONLINT_VERSION in the Makefile"; exit 1; }
+        GOBIN="$RUNNER_TEMP/bin" go install "github.com/rhysd/actionlint/cmd/actionlint@v$v"
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
     # make lint is the contract (devops.md §4). It pipes each file to the
     # linter on stdin rather than bind-mounting the workspace: bind mount
     # sources are resolved by the docker daemon, which cannot see the job
