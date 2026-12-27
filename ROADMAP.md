@@ -1,6 +1,6 @@
 # docker-trusted-kernel-builder roadmap
 
-> **Status: REFERENCE** · Last verified: 2026-10-08
+> **Status: REFERENCE** · Last verified: 2026-12-27
 > Changes are proposed by docs-only PR.
 
 ## Mission
@@ -16,21 +16,23 @@ None. Target kind RC, no projected date.
 ## Now
 
 - [#6](../../issues/6) Trivy image verdict independent of the building runner — blocked: see issue
-- [#11](../../issues/11) signed release artifacts — open
-- [#12](../../issues/12) docs conformance for index and serena — open
+- [#23](../../issues/23) handbook conformance: CI, review and scan workflows, `docs/SPEC.md` — open
+- [#28](../../issues/28) CI template files at the handbook's current version — in review
 
 ## Next
 
-- [#8](../../issues/8) decommissioned task-worker.yml removed — open
+Nothing queued.
 
 ## Later
 
-Nothing accepted. New work arrives as issues.
+- readiness: release artifacts signed before the first RC ([#11](../../issues/11), closed as deferred) — open
+
+New work arrives as issues.
 
 ## Dependencies
 
 - Up: none; no go.mod, no in-house module pins.
-- Down: go-trusted-platform consumes the built kernel and modules.
+- Down: go-trusted-platform is the intended consumer; its FIPS images use the kernel of its own `build/docker/fips-kernel-builder`.
 
 ## Non-goals
 
